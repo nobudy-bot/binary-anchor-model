@@ -9,13 +9,15 @@
 
 本リポジトリは、澤田法光による論文  
 **『The Binary Anchor: Cognition, Symbolic Loops, and Systems Failure（バイナリー・アンカー：認知、記号ループ、およびシステム不全）』**  
-の公式 Python シミュレーションコードを収録しています。
+の公式 Python シミュレーションおよび探索的解析スイートを収録しています。
 
 - **Zenodo プレプリント (V2.0.1 英語版):** [DOI: 10.5281/zenodo.23074837](https://doi.org/10.5281/zenodo.23074837)
 - **JST Jxiv プレプリント (日本語版):** [DOI: 10.51094/jxiv.5746](https://doi.org/10.51094/jxiv.5746)
 - **ソフトウェア・アーカイブ (コード DOI):** [DOI: 10.5281/zenodo.22120816](https://doi.org/10.5281/zenodo.22120816)
 - **コンセプト DOI (全バージョン共通):** [DOI: 10.5281/zenodo.21566423](https://doi.org/10.5281/zenodo.21566423)
 - **ライセンス:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
+> **方法論的注記とスコープ（免責事項）：** 本論文の理論的位置づけに従い、本リポジトリ内の数理定式化およびスクリプトは**形式的ヒューリスティック装置（概念的トイ・モデル）**および**探索的プロキシ（代理変数）の視覚化**として機能します。これらは還元主義的な臨床予測を主張するものではなく、バイナリー・アンカー・モデルにおける幾何学的な相転移、境界条件、および多層スケールにわたる構造力学を可視化するために設計されています。
 
 ---
 
@@ -25,14 +27,14 @@
 
 ```bash
 # 1. リポジトリのクローン
-git clone https://github.com/nobudy-bot/binary-anchor-model.git
+git clone [https://github.com/nobudy-bot/binary-anchor-model.git](https://github.com/nobudy-bot/binary-anchor-model.git)
 cd binary-anchor-model
 
-# 2. 依存パッケージのインストール（numpy と matplotlib のみ）
+# 2. 依存パッケージのインストール
 pip install -r requirements.txt
 ```
 
-### シミュレーション実行オプション:
+### 1. コア・シミュレーション実行オプション（論文 V1.0 & V2.0 ベースライン）:
 
 - **オプション A: 微視的認知エンジン（V2.0 Core / 推奨）**  
   マスター方程式 $A_t = \mathrm{WTA}(V_t)$ の高解像度シミュレーションを実行します。**個人の脳内力学（扁桃体 vs 前頭前野）** に焦点を当てています（ゼロ依存・完全ヘッドレス対応）：
@@ -56,11 +58,38 @@ pip install -r requirements.txt
   疑似データ分布を用いて、BAMのコア方程式（躊躇エネルギーと未処理備蓄負荷）の数学的挙動を評価し、身体的崩壊（Type 1 Burst）や相転移を概念化します。システムへの従属がいかにして構造的なストレス負債を駆動するかを示す、理論的なROC-AUC予測指標を生成します：
   ```bash
   python bam_Conceptual_Simulation.py
-  ``` 
+  ```
+
+### 2. マルチスケール拡張・探索的解析スイート:
+
+- **オプション E: 離散時間・力学系シミュレータ（硬化度 $\phi_t$ ＆ 代謝リーク項 $\gamma$）**  
+  信念の硬化（$\phi_t$）、急性脱硬化（$\Delta_{\mathrm{break}}$）、自然代謝リーク（$\gamma$）、および制度への過剰適応を視覚化する外生的固定の境界条件デモ（$r_{\mathrm{force}} = 0.05$）を統合した動態シミュレーションです：
+  ```bash
+  python bam_dynamical_system_simulator.py
+  ```
+
+- **オプション F: 微視的生体反応トイ・モデル（皮膚電気活動 EDA プロキシ）**  
+  BAMの躊躇エネルギー（$H_t$）が、指数移動平均（EMA）の生体遅延フィルタを介して交感神経反応（発汗・皮膚コンダクタンス）へ変換される過程を描くシナリオベースの概念モデルです：
+  ```bash
+  python bam_micro_biometrics.py
+  ```
+
+- **オプション G: ライフサイクル・加齢軌跡モデル（個体発達トイ・モデル）**  
+  論文第9.4節（世代間構造非対称性）の数理イラストレーションです。0〜80歳までの硬化度（$\phi_t$）の推移と、若年期のType 2（突発的爆発）から高齢期のType 1/3（凍結・硬直的実行）への脆弱性シフトを可視化します：
+  ```bash
+  python bam_lifecycle_simulation.py
+  ```
+
+- **オプション H: 巨視的統計・探索的プロキシ解析（EVS/WVS データセット）**  
+  公式Joint EVS/WVSデータセット（ルートディレクトリに `EVS_WVS_Joint_Csv_v5_0.csv` の配置が必要）を用い、未処理備蓄負荷プロキシ $I_t = (1-r_t)\vert{}\Delta_t\vert{}$ がもたらす主観的健康悪化（内向きの崩壊）とデモ参加率（外向きの行動）の「二重解離」を可視化する再現用スクリプトです：
+  ```bash
+  python bam_macro_wvs_analysis.py
+  ```
 
 ### 生成される出力図表:
-- **V2.0 出力:** `bam_simulation_vulnerable.png`, `bam_comparison_eta.png`（個人の認知崩壊および回復プロセスの動態 / 第8章に対応）
-- **概念シミュレーション出力:** `bam_conceptual_insilico_results.png（躊躇エネルギーの曲面図、身体的崩壊への相転移、ROC-AUC曲線、および主権的決断度によるリスク層別化を示す4分割診断プロット）
+- **V2.0 コア出力:** `bam_simulation_vulnerable.png`, `bam_comparison_eta.png`（個人の認知崩壊および回復プロセスの動態 / 第8章に対応）
+- **概念シミュレーション出力:** `bam_conceptual_insilico_results.png`（躊躇エネルギーの曲面図、身体的崩壊への相転移、ROC-AUC曲線、および主権的決断度によるリスク層別化を示す4分割診断プロット）
+- **マルチスケール拡張出力:** `bam_dynamical_system_simulator.png`, `bam_micro_biometrics.png`, `bam_lifecycle_dynamics.png`, `bam_wvs_double_dissociation.png`
 - **V1.0 出力:** `bam_v1_simulation.png`（V1論文 Figure 2 の再現：適応的収束、再帰的振動、臨界バーストの3分岐シナリオ）
 
 ---
@@ -69,10 +98,12 @@ pip install -r requirements.txt
 
 **バイナリー・アンカー・モデル（BAM）** は、異なるスケール（個人の脳からマクロ社会まで）に現れる同一の構造的トラップを記述するフラクタルな理論フレームワークです：
 
-| スケール | モデル版 | 焦点 | 中核メカニズム |
+| スケール | スクリプト / モジュール | 焦点 | 中核メカニズム |
 | :--- | :--- | :--- | :--- |
-| **微視的 (Brain)** | **V2.0 (Core)** | 個人の意思決定・認知崩壊 | WTAマスター方程式 / 扁桃体-前頭前野の拮抗 |
-| **巨視的 (Society)** | **V1.0 (Legacy)** | 制度の飽和・硬直化 | 相互更新ループ / 化石化した知識（技術負債）の蓄積 |
+| **微視的・生理学 (Physiology)** | `bam_micro_biometrics.py` | 自律神経覚醒（秒単位） | $H_t$ 葛藤スパイク ＆ EMA生体遅延フィルタ |
+| **微視的・脳 (Brain)** | `bam_engine.py` / `bam_simulator.py` | 個人の意思決定・認知崩壊 | WTAマスター方程式 / 扁桃体-前頭前野の拮抗 |
+| **個体・生涯発達 (Lifespan)** | `bam_dynamical_system_simulator.py` / `bam_lifecycle_simulation.py` | ライフスパンと状態遷移 | 硬化度（$\phi_t$）、代謝リーク（$\gamma$）、Burst Type 1–3 |
+| **巨視的・社会 (Society)** | `bam_v1_macro_dynamics.py` / `bam_macro_wvs_analysis.py` | 制度の飽和・硬直化・社会統計 | 相互更新ループ、化石化した知識、二重解離（$I_t$） |
 
 - **システムA（生物学的アンカー / Biological Anchor）:** 身体的生存、クオリア、ホメオスタシス維持（扁桃体・内受容感覚系）。
 - **システムB（社会的アンカー / Social Anchor）:** 記号体系、言語、制度規範、AIによる効率化（前頭前野・大脳皮質系）。
@@ -108,7 +139,7 @@ $$\mathrm{WTA}(V_t) = \theta(V_t - T_{\mathrm{E}})$$
   month       = {aug},
   version     = {2.0.1},
   doi         = {10.5281/zenodo.23074837},
-  url         = {https://doi.org/10.5281/zenodo.23074837}
+  url         = {[https://doi.org/10.5281/zenodo.23074837](https://doi.org/10.5281/zenodo.23074837)}
 }
 ```
 
@@ -120,9 +151,12 @@ $$\mathrm{WTA}(V_t) = \theta(V_t - T_{\mathrm{E}})$$
   year        = {2026},
   month       = {sep},
   doi         = {10.51094/jxiv.5746},
-  url         = {https://doi.org/10.51094/jxiv.5746}
+  url         = {[https://doi.org/10.51094/jxiv.5746](https://doi.org/10.51094/jxiv.5746)}
 }
 ```
+
+---
+
 ## ライセンス
 
 本プロジェクトは [クリエイティブ・コモンズ 表示 4.0 国際 ライセンス (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ja) の下で公開されています。
