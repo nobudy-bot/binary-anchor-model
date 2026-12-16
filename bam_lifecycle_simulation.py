@@ -48,7 +48,7 @@ def simulate_bam_lifecycle(max_age=80):
     plt.subplots_adjust(hspace=0.25)
 
     # Panel 1: Solidification and Neuro-Plasticity Trajectory
-　　ax1.set_title('1. Conceptual Trajectory: Maturation & Solidification (Age 0-80)', fontsize=13, fontweight='bold')
+    ax1.set_title('1. Conceptual Trajectory: Maturation & Solidification (Age 0-80)', fontsize=13, fontweight='bold')
     ax1.plot(age, phi_t, color='darkred', linewidth=2.5, label=r'Solidification ($\phi_t$) [Belief Rigidification]')
     ax1.plot(age, eta_A, color='darkblue', linewidth=2.5, linestyle='--', label=r'Effective Plasticity ($\eta_A(t) = \eta_{A0}(1-\phi_t)$)')
     ax1.axhline(0.7, color='gray', linestyle=':', label=r'Type 3 Cutoff Threshold ($\phi_t > 0.7$)')
@@ -64,7 +64,7 @@ def simulate_bam_lifecycle(max_age=80):
                  arrowprops=dict(arrowstyle="->", color='red'), fontsize=10, fontweight='bold', color='darkred')
 
     # Panel 2: Burst Type Transition across Lifespan
-　　ax2.set_title('2. Heuristic Illustration: Shift in Burst Susceptibility across Lifespan', fontsize=13, fontweight='bold')
+    ax2.set_title('2. Heuristic Illustration: Shift in Burst Susceptibility across Lifespan', fontsize=13, fontweight='bold')
     ax2.plot(age, type2_risk, color='crimson', linewidth=2.5, label='Type 2 Burst Susceptibility (Sudden Spikes / Outrage)')
     ax2.plot(age, type1_3_risk, color='indigo', linewidth=2.5, linestyle='-.', label='Type 1 / Type 3 Susceptibility (Freeze / Planned Rigidity)')
     ax2.axvspan(15, 25, color='crimson', alpha=0.08, label='Adolescent Vulnerability Window (Type 2 Peak)')
