@@ -26,7 +26,7 @@ Clone the repository and install minimal dependencies:
 
 ```bash
 # 1. Clone repository
-git clone [https://github.com/nobudy-bot/binary-anchor-model.git](https://github.com/nobudy-bot/binary-anchor-model.git)
+git clone https://github.com/nobudy-bot/binary-anchor-model.git
 cd binary-anchor-model
 
 # 2. Install minimal dependencies
@@ -138,7 +138,7 @@ If you use this model, concepts, or simulation code in your research, please cit
   month       = {aug},
   version     = {2.0.1},
   doi         = {10.5281/zenodo.23074837},
-  url         = {[https://doi.org/10.5281/zenodo.23074837](https://doi.org/10.5281/zenodo.23074837)}
+  url         = {https://doi.org/10.5281/zenodo.23074837}
 }
 ```
 
