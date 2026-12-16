@@ -27,7 +27,7 @@
 
 ```bash
 # 1. リポジトリのクローン
-git clone [https://github.com/nobudy-bot/binary-anchor-model.git](https://github.com/nobudy-bot/binary-anchor-model.git)
+git clone https://github.com/nobudy-bot/binary-anchor-model.git
 cd binary-anchor-model
 
 # 2. 依存パッケージのインストール
@@ -139,7 +139,7 @@ $$\mathrm{WTA}(V_t) = \theta(V_t - T_{\mathrm{E}})$$
   month       = {aug},
   version     = {2.0.1},
   doi         = {10.5281/zenodo.23074837},
-  url         = {[https://doi.org/10.5281/zenodo.23074837](https://doi.org/10.5281/zenodo.23074837)}
+  url         = {https://doi.org/10.5281/zenodo.23074837}
 }
 ```
 
@@ -151,7 +151,7 @@ $$\mathrm{WTA}(V_t) = \theta(V_t - T_{\mathrm{E}})$$
   year        = {2026},
   month       = {sep},
   doi         = {10.51094/jxiv.5746},
-  url         = {[https://doi.org/10.51094/jxiv.5746](https://doi.org/10.51094/jxiv.5746)}
+  url         = {https://doi.org/10.51094/jxiv.5746}
 }
 ```
 
